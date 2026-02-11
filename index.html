@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Stock Tracker</title>
+</head>
+<body>
+  <h2>Add Stock Entry</h2>
+
+  <input id="name" placeholder="Product Name" /><br><br>
+  <input id="qty" type="number" placeholder="Quantity" /><br><br>
+
+  <button onclick="addStock()">Save</button>
+
+  <div id="note" style="display:none; background:green; color:white; padding:10px;">
+  </div>
+
+  <script>
+    async function addStock() {
+
+      const data = {
+        name: document.getElementById("name").value,
+        qty: document.getElementById("qty").value
+      };
+
+      const res = await fetch("/.netlify/functions/addStock", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+
+      const result = await res.json();
+
+      const note = document.getElementById("note");
+      note.innerText = result.message;
+      note.style.display = "block";
+
+      setTimeout(() => {
+        note.style.display = "none";
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
