@@ -6,20 +6,36 @@
 <body>
   <h2>Add Stock Entry</h2>
 
+  <input id="serial" placeholder="Serial No" /><br><br>
   <input id="name" placeholder="Product Name" /><br><br>
+  <input id="hsn" placeholder="HSN Code" /><br><br>
+  <input id="rate" type="number" placeholder="Rate" /><br><br>
   <input id="qty" type="number" placeholder="Quantity" /><br><br>
+  <input id="customer" placeholder="Customer Name" /><br><br>
 
-  <button onclick="addStock()">Save</button>
+  <label>In Date:</label>
+  <input id="indate" type="date" /><br><br>
 
-  <div id="note" style="display:none; background:green; color:white; padding:10px;">
+  <label>Out Date:</label>
+  <input id="outdate" type="date" /><br><br>
+
+  <button onclick="addStock()">Save Stock</button>
+
+  <div id="notification" 
+       style="display:none; background:green; color:white; padding:10px; margin-top:10px;">
   </div>
 
   <script>
     async function addStock() {
-
       const data = {
+        serial: document.getElementById("serial").value,
         name: document.getElementById("name").value,
-        qty: document.getElementById("qty").value
+        hsn: document.getElementById("hsn").value,
+        rate: document.getElementById("rate").value,
+        qty: document.getElementById("qty").value,
+        customer: document.getElementById("customer").value,
+        inDate: document.getElementById("indate").value,
+        outDate: document.getElementById("outdate").value
       };
 
       const res = await fetch("/.netlify/functions/addStock", {
@@ -30,13 +46,17 @@
 
       const result = await res.json();
 
-      const note = document.getElementById("note");
+      // ✅ Notification
+      const note = document.getElementById("notification");
       note.innerText = result.message;
       note.style.display = "block";
 
       setTimeout(() => {
         note.style.display = "none";
       }, 3000);
+
+      // ✅ Form Clear
+      document.querySelectorAll("input").forEach(input => input.value = "");
     }
   </script>
 </body>
